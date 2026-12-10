@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021050-1956-MaWeigertLogFunctionMonotoneChain",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$ the regions satisfy\n$$\nD_{n,k+1}\\subseteq D_{n,k}\\qquad (k\\ge 1),\n$$\nand that their intersection over positive orders is\n$$\n\\bigcap_{k=1}^{\\infty}D_{n,k}\n=\\bigl\\{p\\in\\mathbb{R}[y]:\\deg p\\le n\\text{ and }f_p\\text{ is completely monotone on }(0,\\infty)\\bigr\\}.\n$$",
+          "title": "Ma–Weigert Conjecture 4.6 on nesting of derivative-sign regions for log-functions",
+          "value": "The inclusions order the finite-derivative tests by strength. The intersection identity shows that all positive-order tests together recover complete monotonicity, including the order-zero condition."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，这些区域满足\n$$\nD_{n,k+1}\\subseteq D_{n,k}\\qquad (k\\ge 1),\n$$\n且所有正阶区域的交集恰好对应于次数不超过 $n$ 的完全单调对数函数，即\n$$\n\\bigcap_{k=1}^{\\infty}D_{n,k}\n=\\bigl\\{p\\in\\mathbb{R}[y]:\\deg p\\le n\\text{，且 }f_p\\text{ 在 }(0,\\infty)\\text{ 上完全单调}\\bigr\\}.\n$$",
+          "title": "Ma–Weigert 猜想 4.6：对数函数的导数符号区域递降",
+          "value": "包含关系给出了各阶导数符号检验的强弱顺序。交集等式说明，所有正阶检验合在一起就能刻画完全单调性，并推出零阶的非负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rourou Ma",
+          "Julian Weigert"
+        ],
+        "locator": "arXiv:2505.04225v2, §4, Conjecture 4.6, printed and PDF p. 16. The positive domain is specified in Definition 1.1 on p. 2 and used in the derivative inequalities in Example 4.5 on p. 15.",
+        "path": "README.md",
+        "prior_credit": "Ma and Weigert give the quadratic contraction in Remark 2.7 and illustrate the conjectured nesting in Example 4.5. The pinned TrureTuring theorem proves the nesting and the positive-order intersection identity on the positive half-line for every natural degree bound.",
+        "revision": "0ebc20080c770f5c5bbb6327366574dd10569d38",
+        "sha256": "3250034ca5f0ea9eeafc4d3e613a83e06ad0821895fb41e8a31643e19d74966a"
+      },
+      "state": "preparing",
+      "target_digest": "0676956743742a3474c8cbde1cc2e8ee1c45bd8ca8e86649be8da8bd1150e0cd"
+    }
+  }
 }
