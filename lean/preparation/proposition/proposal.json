@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real polynomial $p$, let $f_p(x)=p(\\log x)/x$ for $x>0$. For a positive integer $n$ and a nonnegative integer $k$, define",
+      "id": "log-function",
+      "lean_fragment": "noncomputable def MaWeigertLogFunctions.logFunction (p : Polynomial ℝ) (x : ℝ) : ℝ :=\n  p.eval (Real.log x) / x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real polynomial $p$, let $f_p(x)=p(\\log x)/x$ for $x>0$. For a positive integer $n$ and a nonnegative integer $k$, define\n$$\nD_{n,k}=\\bigl\\{p\\in\\mathbb{R}[y]:\\deg p\\le n\\text{ and }(-1)^k f_p^{(k)}(x)\\ge 0\\text{ for every }x>0\\bigr\\}.\n$$",
+      "id": "derivative-region",
+      "lean_fragment": "def MaWeigertLogFunctions.derivativeRegion (n k : ℕ) : Set (Polynomial ℝ) :=\n  {p | p.natDegree ≤ n ∧ ∀ x : ℝ, 0 < x →\n    0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k (MaWeigertLogFunctions.logFunction p) x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree bound includes the zero polynomial. The function $f_p$ is smooth on $(0,\\infty)$, and complete monotonicity there means that the same inequality holds for every nonnegative integer $k$, with $f_p^{(0)}=f_p$. The positive domain follows Definition 1.1 and Example 4.5.",
+      "id": "complete-monotonicity",
+      "lean_fragment": "def MaWeigertLogFunctions.completelyMonotone (f : ℝ → ℝ) : Prop :=\n  ∀ k : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k f x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$ the regions satisfy\n$$\nD_{n,k+1}\\subseteq D_{n,k}\\qquad (k\\ge 1),\n$$",
+      "id": "descending-inclusions",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (∀ k : ℕ, 1 ≤ k →\n      MaWeigertLogFunctions.derivativeRegion n (k + 1) ⊆\n        MaWeigertLogFunctions.derivativeRegion n k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that their intersection over positive orders is\n$$\n\\bigcap_{k=1}^{\\infty}D_{n,k}\n=\\bigl\\{p\\in\\mathbb{R}[y]:\\deg p\\le n\\text{ and }f_p\\text{ is completely monotone on }(0,\\infty)\\bigr\\}.\n$$",
+      "id": "positive-order-intersection",
+      "lean_fragment": "    ∀ p : Polynomial ℝ, p.natDegree ≤ n →\n      ((∀ k : ℕ, 1 ≤ k → p ∈ MaWeigertLogFunctions.derivativeRegion n k) ↔\n        MaWeigertLogFunctions.completelyMonotone (MaWeigertLogFunctions.logFunction p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ebc20080c770f5c5bbb6327366574dd10569d38",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents univariate log-functions by their real polynomial numerators. It expresses both the nesting and the intersection identity, including the recovery of the zeroth sign condition.",
+      "credit": "Rourou Ma and Julian Weigert posed Conjecture 4.6 in arXiv:2505.04225v2. They establish the quadratic contraction and give the limiting criterion in §4. The fixed TrureTuring declaration proves both assertions for the positive-domain reading.",
+      "motivation": "Each derivative order gives a test for excluding log-functions from the completely monotone region. The conjecture asks whether successive tests always strengthen one another and identifies the intersection of all positive-order tests.",
+      "statement": "Prove that for every positive integer $n$ the regions satisfy\n$$\nD_{n,k+1}\\subseteq D_{n,k}\\qquad (k\\ge 1),\n$$\nand that their intersection over positive orders is\n$$\n\\bigcap_{k=1}^{\\infty}D_{n,k}\n=\\bigl\\{p\\in\\mathbb{R}[y]:\\deg p\\le n\\text{ and }f_p\\text{ is completely monotone on }(0,\\infty)\\bigr\\}.\n$$",
+      "title": "Ma–Weigert Conjecture 4.6 on nesting of derivative-sign regions for log-functions"
+    },
+    "zh": {
+      "contribution": "Lean 用实系数一元多项式表示对数函数的分子，表达相邻阶区域的包含与交集等式，交集刻画包含由正阶条件推出的零阶非负性。",
+      "credit": "Rourou Ma 和 Julian Weigert 在 arXiv:2505.04225v2 中提出猜想 4.6，给出二次情形的收缩及第 4 节的极限判据。固定版本的 TrureTuring 声明证明正半轴解释下的两个结论。",
+      "motivation": "各阶导数的符号条件给出完全单调区域的外部逼近。猜想要求相邻阶的检验逐步加强，并刻画所有正阶检验共同确定的区域。",
+      "statement": "证明对每个正整数 $n$，这些区域满足\n$$\nD_{n,k+1}\\subseteq D_{n,k}\\qquad (k\\ge 1),\n$$\n且所有正阶区域的交集恰好对应于次数不超过 $n$ 的完全单调对数函数，即\n$$\n\\bigcap_{k=1}^{\\infty}D_{n,k}\n=\\bigl\\{p\\in\\mathbb{R}[y]:\\deg p\\le n\\text{，且 }f_p\\text{ 在 }(0,\\infty)\\text{ 上完全单调}\\bigr\\}.\n$$",
+      "title": "Ma–Weigert 猜想 4.6：对数函数的导数符号区域递降"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021050-1956-MaWeigertLogFunctionMonotoneChain",
+  "review_scope": {
+    "boundary_cases": "The zero polynomial is included, the comparison of regions is non-strict, and only complete monotonicity requires the explicit sign condition at order zero. The conjecture fixes n ≥ 1 and the chain begins at k = 1.",
+    "correspondence": {
+      "conclusion": "For every such n, D_{n,k+1} is contained in D_{n,k} at each k ≥ 1. A degree-bounded parameter belongs to all positive-order regions exactly when its function is completely monotone.",
+      "correspondence": "The source inclusion D_k ⊇ D_{k+1} is written in Lean with the smaller region on the left. Pointwise membership in the two sets gives the Lean equivalence under the degree guard.",
+      "definitions": "Definition 1.1 on p. 2 gives f_p(x) = p(log x)/x for x > 0. A polynomial parameter represents each such function uniquely. Equation (1.1) on p. 1 specifies complete monotonicity.",
+      "hypotheses": "The degree bound n is a positive natural number, p has real coefficients and degree at most n, and each sign condition covers every positive real x.",
+      "reviewer": "site-review-fjYDjW-rTpRKSNr1BSowGwVLZhkppwoYRUgr4TNrucE",
+      "scope": "The statement uses the univariate positive domain of Definition 1.1 and Example 4.5. The displayed equality is the assertion about convergence, with semialgebraicity serving as descriptive context.",
+      "source_statement": "In arXiv:2505.04225v2, Conjecture 4.6 on p. 16 asks for descending signed-derivative regions at positive degree bounds and gives their intersection from order one as CM_{1,n}."
+    },
+    "dependencies": "Target.lean imports Mathlib. The source uses the usual real logarithm and iterated derivatives of a function smooth on its positive domain. The later proof imports the fixed TrureTuring declaration.",
+    "domains": "Lean uses total functions ℝ → ℝ as representatives. Every derivative sign condition is guarded by 0 < x and can thus be read on the source domain (0,∞).",
+    "nonvacuity": "The polynomial 1 has degree zero and gives f(x) = 1/x. Its signed derivatives are positive on the positive half-line, providing a nonzero member at every allowed degree bound and derivative order.",
+    "preparer": "site-publication-0ebc20080c770f5c5bbb6327366574dd10569d38",
+    "reviewer": "site-review-fjYDjW-rTpRKSNr1BSowGwVLZhkppwoYRUgr4TNrucE",
+    "source_sha256": "3250034ca5f0ea9eeafc4d3e613a83e06ad0821895fb41e8a31643e19d74966a",
+    "target_digest": "0676956743742a3474c8cbde1cc2e8ee1c45bd8ca8e86649be8da8bd1150e0cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rourou Ma",
+      "Julian Weigert"
+    ],
+    "locator": "arXiv:2505.04225v2, §4, Conjecture 4.6, printed and PDF p. 16. The positive domain is specified in Definition 1.1 on p. 2 and used in the derivative inequalities in Example 4.5 on p. 15.",
+    "path": "README.md",
+    "prior_credit": "Ma and Weigert give the quadratic contraction in Remark 2.7 and illustrate the conjectured nesting in Example 4.5. The pinned TrureTuring theorem proves the nesting and the positive-order intersection identity on the positive half-line for every natural degree bound.",
+    "revision": "0ebc20080c770f5c5bbb6327366574dd10569d38",
+    "sha256": "3250034ca5f0ea9eeafc4d3e613a83e06ad0821895fb41e8a31643e19d74966a"
+  },
+  "source_digest": "3250034ca5f0ea9eeafc4d3e613a83e06ad0821895fb41e8a31643e19d74966a",
+  "sources": {
+    "README.md": {
+      "sha256": "3250034ca5f0ea9eeafc4d3e613a83e06ad0821895fb41e8a31643e19d74966a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial Set\n\nnoncomputable def MaWeigertLogFunctions.logFunction (p : Polynomial ℝ) (x : ℝ) : ℝ :=\n  p.eval (Real.log x) / x\n\ndef MaWeigertLogFunctions.derivativeRegion (n k : ℕ) : Set (Polynomial ℝ) :=\n  {p | p.natDegree ≤ n ∧ ∀ x : ℝ, 0 < x →\n    0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k (MaWeigertLogFunctions.logFunction p) x}\n\ndef MaWeigertLogFunctions.completelyMonotone (f : ℝ → ℝ) : Prop :=\n  ∀ k : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k f x\n\n/-- Ma–Weigert Conjecture 4.6, arXiv:2505.04225v2, p. 16. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ k : ℕ, 1 ≤ k →\n      MaWeigertLogFunctions.derivativeRegion n (k + 1) ⊆\n        MaWeigertLogFunctions.derivativeRegion n k) ∧\n    ∀ p : Polynomial ℝ, p.natDegree ≤ n →\n      ((∀ k : ℕ, 1 ≤ k → p ∈ MaWeigertLogFunctions.derivativeRegion n k) ↔\n        MaWeigertLogFunctions.completelyMonotone (MaWeigertLogFunctions.logFunction p))\n",
+    "state": "preparing",
+    "target_digest": "0676956743742a3474c8cbde1cc2e8ee1c45bd8ca8e86649be8da8bd1150e0cd"
+  },
+  "target_id": "proposition"
+}
